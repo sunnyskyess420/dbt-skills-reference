@@ -13,6 +13,19 @@ export type WorksheetType =
   | "radical-acceptance"
   | "crisis-survival-tracker"
   | "values-to-actions"
+  | "values-priorities"
+  | "values-diary"
+  | "emotion-functions"
+  | "addiction-crisis"
+  | "paired-muscle"
+  | "body-scan"
+  | "mindfulness-events"
+  | "pros-cons-skills"
+  | "reduce-vulnerability"
+  | "reality-acceptance"
+  | "mindfulness-core"
+  | "ie-skills-tracker"
+  | "er-troubleshooting"
   | "pleasant-events-diary"
   | "emotion-diary"
   | "dialectics-practice"
@@ -53,7 +66,15 @@ export type WorksheetType =
   | "ending-relationships"
   | "options-problems"
   | "dialectical-abstinence"
-  | "behavior-change";
+  | "behavior-change"
+  | "abc-diary"
+  | "er-pros-cons"
+  | "ie-myths"
+  | "mindfulness-pros-cons"
+  | "effective-rethinking"
+  | "reinforce-nonaddictive"
+  | "burning-bridges"
+  | "alternate-rebellion";
 
 export interface WorksheetEntry {
   id: string;
@@ -194,6 +215,17 @@ export const WORKSHEET_TYPES: WorksheetTypeMeta[] = [
       "Identify your top values, pick one, break it into concrete weekly action steps. Directly builds a life worth living.",
     icon: "Target",
     reference: "Emotion Regulation Handouts 17-18 / Emotion Regulation Worksheets 11, 11a, 11b",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "values-priorities",
+    name: "Values and Priorities List",
+    shortName: "Values & Priorities",
+    pages: "p. 253",
+    description:
+      "What do you actually believe is important? Tick the values you hold across 14 life areas, then name the handful that matter most right now.",
+    icon: "Compass",
+    reference: "Emotion Regulation Handout 18 (Emotion Regulation Worksheets 10, 12, 13)",
     color: "text-rose-600 dark:text-rose-400",
   },
   {
@@ -647,6 +679,226 @@ export const WORKSHEET_TYPES: WorksheetTypeMeta[] = [
     reference: "Interpersonal Effectiveness Handouts 20, 21, 22, 22a / Interpersonal Effectiveness Worksheets 14, 15",
     color: "text-amber-600 dark:text-amber-400",
   },
+  {
+    id: "pros-cons-skills",
+    name: "Pros and Cons of Using Skills",
+    shortName: "Skills Pros & Cons",
+    pages: "p. 27",
+    description:
+      "Four boxes, filled in honestly: what using skills costs and buys, now and later. Filled in at the start of every module.",
+    icon: "Scale",
+    reference: "General Handout 1 / General Worksheet 1",
+    color: "text-slate-600 dark:text-slate-300",
+  },
+  {
+    id: "reduce-vulnerability",
+    name: "Steps for Reducing Vulnerability",
+    shortName: "Reduce Vulnerability",
+    pages: "p. 293",
+    description:
+      "The weekly ABC PLEASE sheet: accumulate positives, build mastery, cope ahead, look after your body. Seven days, one page.",
+    icon: "HeartPulse",
+    reference: "Emotion Regulation Handout 14 / Emotion Regulation Worksheet 9",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "reality-acceptance",
+    name: "Reality Acceptance Log",
+    shortName: "Reality Acceptance",
+    pages: "p. 391",
+    description:
+      "Weekly log for radical acceptance, turning the mind, willingness, half-smiling and mindfulness of thoughts — plus how hard you fought reality.",
+    icon: "Mountain",
+    reference: "Distress Tolerance Handouts 10-15a / Distress Tolerance Worksheet 8",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "mindfulness-core",
+    name: "Core Mindfulness Practice",
+    shortName: "Core Mindfulness",
+    pages: "p. 78",
+    description:
+      "Pick one ordinary activity a day, do it mindfully, and note which of the six core skills you actually used.",
+    icon: "Eye",
+    reference: "Mindfulness Handouts 2-5c / Mindfulness Worksheets 2, 2a, 2b, 2c",
+    color: "text-indigo-600 dark:text-indigo-400",
+  },
+  {
+    id: "ie-skills-tracker",
+    name: "IE Skills Tracker",
+    shortName: "IE Skills Tracker",
+    pages: "p. 175",
+    description:
+      "Log the interactions where you used skills on purpose: which priority you protected, which tools you used, how effective you were.",
+    icon: "MessageSquareText",
+    reference: "Interpersonal Effectiveness Handouts 5-7 / Interpersonal Effectiveness Worksheet 5",
+    color: "text-amber-600 dark:text-amber-400",
+  },
+  {
+    id: "er-troubleshooting",
+    name: "Troubleshooting Emotion Regulation",
+    shortName: "Troubleshoot ER",
+    pages: "p. 312",
+    description:
+      "For the emotion that won't come down: what you tried, why it might not be working, and the one adjustment to make next.",
+    icon: "Wrench",
+    reference: "Emotion Regulation Handout 24 / Emotion Regulation Worksheet 16",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "values-diary",
+    name: "Diary of Daily Actions on Values",
+    shortName: "Values Diary",
+    pages: "p. 300",
+    description:
+      "One action a day, tied to a named value, rated for how far it moved you toward the life you want.",
+    icon: "Target",
+    reference: "Emotion Regulation Handouts 17-18 / Emotion Regulation Worksheet 11b",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "emotion-functions",
+    name: "What My Emotions Are Doing for Me",
+    shortName: "Emotion Functions",
+    pages: "p. 275",
+    description:
+      "Every emotion is doing a job. Name the job, then weigh what it buys against what it costs.",
+    icon: "BrainCog",
+    reference: "Emotion Regulation Handout 3 / Emotion Regulation Worksheet 2",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "addiction-crisis",
+    name: "Skills When the Crisis Is Addiction",
+    shortName: "Addiction Crisis",
+    pages: "p. 403",
+    description:
+      "For an urge that has its own momentum: what you used, what happened, and the bridge to burn before next time.",
+    icon: "Siren",
+    reference: "Distress Tolerance Handouts 16-21 / Distress Tolerance Worksheet 13",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "paired-muscle",
+    name: "Paired Muscle Relaxation",
+    shortName: "Paired Muscle",
+    pages: "p. 377",
+    description:
+      "Twelve muscle groups, tense on the in-breath, release on the out-breath. Track tension before and after.",
+    icon: "Activity",
+    reference: "Distress Tolerance Handout 6b / Distress Tolerance Worksheet 4a",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "body-scan",
+    name: "Body Scan Meditation",
+    shortName: "Body Scan",
+    pages: "p. 385",
+    description:
+      "Notice sensation from feet to head without trying to change it. Note where you noticed something and where you noticed nothing.",
+    icon: "Waves",
+    reference: "Distress Tolerance Handout 8a / Distress Tolerance Worksheet 6c",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "mindfulness-events",
+    name: "Pleasant & Unpleasant Events Calendar",
+    shortName: "Events Calendar",
+    pages: "p. 101",
+    description:
+      "One event a day, caught while it's happening: senses, body, and what the mind did with it.",
+    icon: "Sun",
+    reference: "Mindfulness Handouts 9, 9a / Mindfulness Worksheets 8, 9",
+    color: "text-indigo-600 dark:text-indigo-400",
+  },
+  {
+    id: "abc-diary",
+    name: "Putting ABC Skills Together Day by Day",
+    shortName: "ABC Day-by-Day",
+    pages: "p. 302",
+    description:
+      "Plan accumulate-positive, build-mastery and cope-ahead for each day, then tick what actually happened. The daily companion to the weekly vulnerability review.",
+    icon: "ListChecks",
+    reference: "Emotion Regulation Handout 19 / Emotion Regulation Worksheet 13",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "er-pros-cons",
+    name: "Pros and Cons of Changing Emotions",
+    shortName: "ER Pros & Cons",
+    pages: "p. 271",
+    description:
+      "Four boxes for one stuck emotion: what changing it buys and costs, what staying in it buys and costs — then the Wise Mind check.",
+    icon: "Scale",
+    reference: "Emotion Regulation Handout 1 / Emotion Regulation Worksheet 1",
+    color: "text-rose-600 dark:text-rose-400",
+  },
+  {
+    id: "ie-myths",
+    name: "Challenging Myths About Effectiveness",
+    shortName: "IE Myths",
+    pages: "p. 168",
+    description:
+      "Twenty-four beliefs that sabotage getting your objectives — write the challenge that actually makes sense to you for each one.",
+    icon: "Lightbulb",
+    reference: "Interpersonal Effectiveness Handout 2a / Interpersonal Effectiveness Worksheet 2",
+    color: "text-amber-600 dark:text-amber-400",
+  },
+  {
+    id: "mindfulness-pros-cons",
+    name: "Pros and Cons of Practicing Mindfulness",
+    shortName: "Mindfulness P&C",
+    pages: "p. 77",
+    description:
+      "The module-opener sheet: what practicing mindfulness buys and costs versus staying mindless, with a willingness rating before and after.",
+    icon: "Eye",
+    reference: "Mindfulness Handouts 1, 7 / Mindfulness Worksheet 1",
+    color: "text-indigo-600 dark:text-indigo-400",
+  },
+  {
+    id: "effective-rethinking",
+    name: "Effective Rethinking and Paired Relaxation",
+    shortName: "Rethinking",
+    pages: "p. 378",
+    description:
+      "Catch the stress-producing thought, replace it with an effective one, and pair the rethinking with relaxation to see if the stress drops.",
+    icon: "BrainCog",
+    reference: "Distress Tolerance Handout 6c / Distress Tolerance Worksheet 4b",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "reinforce-nonaddictive",
+    name: "Reinforcing Nonaddictive Behaviors",
+    shortName: "Nonaddictive Rewards",
+    pages: "p. 408",
+    description:
+      "Swap addiction reinforcers for abstinence reinforcers: new people, new activities, committed days off — and what the positive events were.",
+    icon: "TrendingUp",
+    reference: "Distress Tolerance Handout 19 / Distress Tolerance Worksheet 16",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "burning-bridges",
+    name: "Burning Bridges and Building New Ones",
+    shortName: "Burning Bridges",
+    pages: "p. 409",
+    description:
+      "Rate the commitment, then remove what made addiction possible, cut tempting contact, and build what makes it impossible.",
+    icon: "Unplug",
+    reference: "Distress Tolerance Handout 20 / Distress Tolerance Worksheet 17",
+    color: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    id: "alternate-rebellion",
+    name: "Alternate Rebellion and Adaptive Denial",
+    shortName: "Alt Rebellion",
+    pages: "p. 410",
+    description:
+      "When the urge hits: do something else instead, and deny the urge only as much as this hour requires — reframing, putting off, short stretches.",
+    icon: "Zap",
+    reference: "Distress Tolerance Handout 21 / Distress Tolerance Worksheet 18",
+    color: "text-sky-600 dark:text-sky-400",
+  },
 ];
 
 export function getWorksheetTypeMeta(type: WorksheetType): WorksheetTypeMeta {
@@ -673,7 +925,8 @@ export const WORKSHEET_TO_SKILL: Partial<Record<WorksheetType, string>> = {
   "improve": "improve-the-moment",
   "half-smiling": "half-smiling-willing-hands",
   "clear-mind": "clear-mind",
-  "dialectical-abstinence": "dialectical-abstinence",
+  "paired-muscle": "paired-muscle-relaxation",
+  "effective-rethinking": "paired-muscle-relaxation",
   // Emotion Regulation
   "check-the-facts": "check-the-facts",
   "opposite-action": "opposite-action",
@@ -687,6 +940,7 @@ export const WORKSHEET_TO_SKILL: Partial<Record<WorksheetType, string>> = {
   "problem-solving": "problem-solving",
   "positives-short": "accumulate-positive-emotions-short-term",
   "positives-long": "accumulate-positive-emotions-long-term",
+  "values-priorities": "accumulate-positive-emotions-long-term",
   "sleep-hygiene": "sleep-hygiene",
   "extreme-emotions": "managing-extreme-emotions",
   // Interpersonal Effectiveness
@@ -1275,6 +1529,154 @@ export function blankPositivesShortData(): Record<string, any> {
 export function blankPositivesLongData(): Record<string, any> {
   return { entryDate: "", valuesList: "", chosenValue: "", whyImportant: "", goal: "", actionSteps: "", thisWeekAction: "", progressNotes: "", reflection: "" };
 }
+export function blankValuesPrioritiesData(): Record<string, any> {
+  return { entryDate: "", checked: {}, otherValues: "", priority1: "", priority2: "", priority3: "", priority4: "", priority5: "", notes: "" };
+}
+export function blankProsConsSkillsData(): Record<string, any> {
+  return { module: "general", prosShort: "", consShort: "", prosLong: "", consLong: "", conclusion: "", commitment: "" };
+}
+export function blankReduceVulnerabilityData(): Record<string, any> {
+  return { weekStartDate: "", entries: Array.from({ length: 7 }, () => ({ date: "" })), biggestDifference: "", nextWeekChange: "" };
+}
+export function blankRealityAcceptanceData(): Record<string, any> {
+  return { weekStartDate: "", entries: Array.from({ length: 7 }, () => ({ date: "" })), easier: "", stillFighting: "" };
+}
+export function blankMindfulnessCoreData(): Record<string, any> {
+  return { weekStartDate: "", entries: Array.from({ length: 7 }, () => ({ date: "" })), easiestSkill: "", hardestSkill: "" };
+}
+export function blankIeSkillsTrackerData(): Record<string, any> {
+  return { weekStartDate: "", entries: Array.from({ length: 7 }, () => ({ date: "" })), droppedPriority: "", needsRehearsal: "" };
+}
+export function blankValuesDiaryData(): Record<string, any> {
+  return { weekStartDate: "", entries: Array.from({ length: 7 }, () => ({ date: "" })), mostAction: "", noAction: "" };
+}
+export function blankEmotionFunctionsData(): Record<string, any> {
+  return { entryDate: "", emotion: "", actionUrge: "", functions: {}, benefit: "", cost: "", preferredFunction: "" };
+}
+export function blankAddictionCrisisData(): Record<string, any> {
+  return { entryDate: "", urge: "", intensity: 0, used: {}, outcome: "", whatWorked: "", nextBridge: "", whoTold: "" };
+}
+export function blankPairedMuscleData(): Record<string, any> {
+  return { entryDate: "", tensionBefore: 0, done: {}, rounds: "", tensionAfter: 0, noticed: "", nextUse: "" };
+}
+export function blankBodyScanData(): Record<string, any> {
+  return { entryDate: "", minutes: "", distressBefore: 0, sensations: "", mindWandering: "", distressAfter: 0, learned: "", nextTime: "" };
+}
+export function blankMindfulnessEventsData(): Record<string, any> {
+  return { kind: "pleasant", weekStartDate: "", entries: Array.from({ length: 7 }, () => ({ date: "" })), reflection: "" };
+}
+export function blankAbcDiaryData(): Record<string, any> {
+  return {
+    weekStartDate: "",
+    entries: Array.from({ length: 7 }, () => ({
+      date: "",
+      moodStart: 0,
+      moodEnd: 0,
+      accPosPlan: "",
+      accPosDid: false,
+      masteryPlan: "",
+      masteryDid: false,
+      copePlan: "",
+      copeDid: false,
+    })),
+    reflection: "",
+  };
+}
+export function blankErProsConsData(): Record<string, any> {
+  return {
+    entryDate: "",
+    emotion: "",
+    intensityBefore: 0,
+    intensityAfter: 0,
+    changePros: "",
+    changeCons: "",
+    stayPros: "",
+    stayCons: "",
+    decision: "",
+    wiseMindCheck: "",
+    wiseThings: "",
+  };
+}
+export function blankIeMythsData(): Record<string, any> {
+  return {
+    weekStartDate: "",
+    challenges: {},
+    customMyths: [
+      { myth: "", challenge: "" },
+      { myth: "", challenge: "" },
+      { myth: "", challenge: "" },
+    ],
+    notes: "",
+  };
+}
+export function blankMindfulnessProsConsData(): Record<string, any> {
+  return {
+    weekStartDate: "",
+    willingnessBefore: 0,
+    willingnessAfter: 0,
+    practicePros: "",
+    practiceCons: "",
+    mindlessPros: "",
+    mindlessCons: "",
+    decision: "",
+    wiseMindCheck: "",
+    wiseThings: "",
+  };
+}
+export function blankEffectiveRethinkingData(): Record<string, any> {
+  return {
+    entryDate: "",
+    promptingEvent: "",
+    stressThoughts: "",
+    effectiveThoughts: "",
+    rethinkingPracticed: false,
+    fearReduction: 0,
+    thoughtsUsed: "",
+    relaxationBefore: 0,
+    relaxationAfter: 0,
+    rethinkingPlusRelaxation: false,
+    stressReduction: 0,
+    comments: "",
+  };
+}
+export function blankReinforceNonaddictiveData(): Record<string, any> {
+  return {
+    weekStartDate: "",
+    efforts: {},
+    findPeopleNotes: "",
+    enjoyableActivitiesNotes: "",
+    sampledGroupsNotes: "",
+    positiveEventsNotes: "",
+    daysAbstinent: "",
+    abstinencePlan: "",
+    positiveEvents: [],
+    reflection: "",
+  };
+}
+export function blankBurningBridgesData(): Record<string, any> {
+  const row = () => ({ item: "", done: false });
+  return {
+    commitment: 0,
+    wiseCommitment: 0,
+    enablers: [row()],
+    tempting: [row()],
+    barriers: [row()],
+    cravingImagery: "",
+    urgeStrategies: {},
+  };
+}
+export function blankAlternateRebellionData(): Record<string, any> {
+  return {
+    weekStartDate: "",
+    rebellionPlans: ["", "", ""],
+    actualDid: ["", "", ""],
+    rebellionEffectiveness: 0,
+    adaptiveDenial: {},
+  };
+}
+export function blankErTroubleshootingData(): Record<string, any> {
+  return { entryDate: "", emotion: "", howItShows: "", tried: {}, reasons: {}, diagnosis: "", adjustment: "", support: "" };
+}
 export function blankSleepHygieneData(): Record<string, any> {
   return { weekStartDate: "", monday: "", tuesday: "", wednesday: "", thursday: "", friday: "", saturday: "", sunday: "", hygienePractices: "", reflection: "" };
 }
@@ -1327,6 +1729,8 @@ export function blankData(type: WorksheetType): Record<string, any> {
       return blankCrisisSurvivalTrackerData();
     case "values-to-actions":
       return blankValuesToActionsData();
+    case "values-priorities":
+      return blankValuesPrioritiesData();
     case "pleasant-events-diary":
       return blankPleasantEventsDiaryData();
     case "emotion-diary":
@@ -1409,6 +1813,46 @@ export function blankData(type: WorksheetType): Record<string, any> {
       return blankDialecticalAbstinenceData();
     case "behavior-change":
       return blankBehaviorChangeData();
+    case "pros-cons-skills":
+      return blankProsConsSkillsData();
+    case "reduce-vulnerability":
+      return blankReduceVulnerabilityData();
+    case "reality-acceptance":
+      return blankRealityAcceptanceData();
+    case "mindfulness-core":
+      return blankMindfulnessCoreData();
+    case "ie-skills-tracker":
+      return blankIeSkillsTrackerData();
+    case "er-troubleshooting":
+      return blankErTroubleshootingData();
+    case "values-diary":
+      return blankValuesDiaryData();
+    case "emotion-functions":
+      return blankEmotionFunctionsData();
+    case "addiction-crisis":
+      return blankAddictionCrisisData();
+    case "paired-muscle":
+      return blankPairedMuscleData();
+    case "body-scan":
+      return blankBodyScanData();
+    case "mindfulness-events":
+      return blankMindfulnessEventsData();
+    case "abc-diary":
+      return blankAbcDiaryData();
+    case "er-pros-cons":
+      return blankErProsConsData();
+    case "ie-myths":
+      return blankIeMythsData();
+    case "mindfulness-pros-cons":
+      return blankMindfulnessProsConsData();
+    case "effective-rethinking":
+      return blankEffectiveRethinkingData();
+    case "reinforce-nonaddictive":
+      return blankReinforceNonaddictiveData();
+    case "burning-bridges":
+      return blankBurningBridgesData();
+    case "alternate-rebellion":
+      return blankAlternateRebellionData();
   }
 }
 
